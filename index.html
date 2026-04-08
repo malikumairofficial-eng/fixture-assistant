@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Fixture Assistant By Malik Umair</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <h1>📋 Teacher Absent Fixture Tool</h1>
+    
+    <!-- File Upload Section -->
+    <div style="background: #e0e0e0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <label>📂 Upload Timetable (CSV file):</label>
+        <input type="file" id="csvFile" accept=".csv">
+        <p style="font-size: 12px; color: gray;">Format: Teacher, Monday P1, Monday P2, ...</p>
+    </div>
+
+    <!-- Main Controls (hidden until CSV loaded) -->
+    <div id="controls" style="display: none;">
+        <div>
+            <label>Select Day:</label>
+            <select id="daySelect"></select>
+        </div>
+
+        <div>
+            <label>Absent Teacher:</label>
+            <select id="absentTeacher"></select>
+        </div>
+
+        <!-- Assignment Type Radio Buttons -->
+        <div style="margin: 15px 0; padding: 10px; background: #f0f0f0; border-radius: 8px;">
+            <label style="font-weight: bold;">Assignment Type:</label><br>
+            <label>
+                <input type="radio" name="assignmentType" value="fullDay" checked> 
+                📅 Full Day (assign all periods)
+            </label>
+            <br>
+            <label>
+                <input type="radio" name="assignmentType" value="singlePeriod"> 
+                ⏱️ Specific Period (assign just one period)
+            </label>
+        </div>
+
+        <!-- Period dropdown (hidden by default for full day) -->
+        <div id="periodDiv" style="display: none;">
+            <label>Select Period:</label>
+            <select id="periodSelect"></select>
+        </div>
+
+        <!-- Skip specific teachers option -->
+        <div style="margin: 15px 0; padding: 10px; background: #fff3cd; border-radius: 8px;">
+            <label style="font-weight: bold;">🚫 Skip these teachers (comma separated):</label>
+            <input type="text" id="skipTeachers" placeholder="e.g., Mr. Kumar, Ms. Jones" style="width: 100%; padding: 5px; margin-top: 5px;">
+            <small style="color: gray;">These teachers will NOT be assigned any fixtures</small>
+        </div>
+
+        <button id="findFreeBtn">🔍 Find & Assign Fixture</button>
+
+        <h2>📋 Fixture Result</h2>
+        <div id="result"></div>
+    </div>
+
+    <div id="loadingMsg" style="color: blue;">Waiting for CSV file...</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
